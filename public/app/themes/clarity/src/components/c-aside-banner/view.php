@@ -32,12 +32,20 @@ if (!$enable_banner) { return; }
   <h1 class="o-title o-title--subtitle"><?= wp_kses_post($banner_header) ?></h1>
   
   <?php if(isset($homepage_sidebar_banner_image['sizes']['medium_large'])) : ?>
-    <a href="<?= esc_url($homepage_sidebar_banner_link) ?>" class="c-aside-banner--link">
-        <img 
-          src="<?= esc_url($homepage_sidebar_banner_image['sizes']['medium_large']) ?>" 
-          alt="<?= esc_attr($homepage_sidebar_banner_alt_text ?? '') ?>"
-        >
-    </a>
+
+    <?php if(!empty($homepage_sidebar_banner_link)) : ?>
+      <a href="<?= esc_url($homepage_sidebar_banner_link) ?>" class="c-aside-banner--link">
+    <?php endif; ?>
+
+    <img 
+      src="<?= esc_url($homepage_sidebar_banner_image['sizes']['medium_large']) ?>" 
+      alt="<?= esc_attr($homepage_sidebar_banner_alt_text ?? '') ?>"
+    >
+
+    <?php if(!empty($homepage_sidebar_banner_link)) : ?>
+      </a>
+    <?php endif; ?>
+
   <?php endif; ?>
 
 </section>
