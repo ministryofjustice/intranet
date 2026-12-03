@@ -2,6 +2,8 @@
 
 use MOJ\Intranet;
 
+defined('ABSPATH') || exit;
+
 require_once ABSPATH . 'wp-admin/includes/screen.php';
 
 /**
