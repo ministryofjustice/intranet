@@ -17,7 +17,7 @@ $enable_banner_left_side = get_field($agency . '_enable_banner_left_side', 'opti
 $enable_banner_right_side = get_field($agency . '_enable_banner_right_side', 'option');
 
 
-if ($mostPopularTitle || $events || $enable_banner_right_side == true) :
+if ($mostPopularTitle || $events || $enable_banner_left_side || $enable_banner_right_side) :
     ?>
 <!-- c-homepage-secondary-widget starts here -->
 <section class="c-homepage-secondary-widget">
