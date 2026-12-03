@@ -913,7 +913,7 @@
         {
             "key": "field_5b6983fd90f45",
             "label": "Select page in JO",
-            "name": "feature_item_left_pag_jo",
+            "name": "feature_item_left_page_jo",
             "aria-label": "",
             "type": "post_object",
             "instructions": "",
@@ -1387,7 +1387,7 @@
         {
             "key": "field_5b698afe90f54",
             "label": "Select blog in PB",
-            "name": "feature_item_left_posts__pb",
+            "name": "feature_item_left_post__pb",
             "aria-label": "",
             "type": "post_object",
             "instructions": "",
@@ -1427,7 +1427,7 @@
         {
             "key": "field_5b698b9190f55",
             "label": "Select blog in PPO",
-            "name": "feature_item_left_posts__ppo",
+            "name": "feature_item_left_post__ppo",
             "aria-label": "",
             "type": "post_object",
             "instructions": "",
@@ -2815,7 +2815,7 @@
         {
             "key": "field_5b69b946fa787",
             "label": "Select blog in PB",
-            "name": "feature_item_right_posts__pb",
+            "name": "feature_item_right_post__pb",
             "aria-label": "",
             "type": "post_object",
             "instructions": "",
@@ -2895,7 +2895,7 @@
         {
             "key": "field_5b69b95efa788",
             "label": "Select blog in PPO",
-            "name": "feature_item_right_posts__ppo",
+            "name": "feature_item_right_post__ppo",
             "aria-label": "",
             "type": "post_object",
             "instructions": "",
