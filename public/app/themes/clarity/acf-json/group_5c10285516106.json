@@ -3414,7 +3414,7 @@
         },
         {
             "key": "field_6b116ab8dbb71",
-            "label": "Enable banner",
+            "label": "Enable banner (left side)",
             "name": "enable_banner_left_side",
             "aria-label": "",
             "type": "true_false",
@@ -3436,7 +3436,7 @@
         },
         {
             "key": "field_5b51f120c3503",
-            "label": "Enable banner",
+            "label": "Enable banner (right side)",
             "name": "enable_banner_right_side",
             "aria-label": "",
             "type": "true_false",
