@@ -2,6 +2,8 @@
 
 use MOJ\Intranet;
 
+defined('ABSPATH') || exit;
+
 require_once ABSPATH . 'wp-admin/includes/screen.php';
 
 /**
@@ -276,3 +278,30 @@ function acf_add_allowed_iframe_tag( $tags, $context ) {
 }
 
 add_filter( 'wp_kses_allowed_html', 'acf_add_allowed_iframe_tag', 10, 2 );
+
+/**
+ * Exclude large taxonomies from ACF's taxonomy list on the field group editor.
+ *
+ * Post object, relationship and page link field settings render a "Filter by Taxonomy" select
+ * of every term in every taxonomy. Co-Authors Plus `author` (a `cap-` term per author, thousands)
+ * and `post_tag` (hundreds) make field groups with many of these fields render tens or hundreds of
+ * thousands of <option>s, which makes the browser hang. No field group filters by these taxonomies.
+ *
+ * @param string[] $taxonomies Taxonomy names.
+ * @return string[]
+ */
+function dw_acf_exclude_large_taxonomies($taxonomies)
+{
+    return array_values(array_diff($taxonomies, ['author', 'post_tag']));
+}
+
+function dw_acf_field_group_editor_exclude_large_taxonomies()
+{
+    add_filter('acf/get_taxonomies', 'dw_acf_exclude_large_taxonomies');
+}
+
+// Field group edit screen (fires before the metaboxes render).
+add_action('acf/field_group/admin_head', 'dw_acf_field_group_editor_exclude_large_taxonomies');
+// AJAX re-renders on the field group edit screen: field type change, location rule change.
+add_action('wp_ajax_acf/field_group/render_field_settings', 'dw_acf_field_group_editor_exclude_large_taxonomies', 1);
+add_action('wp_ajax_acf/field_group/render_location_rule', 'dw_acf_field_group_editor_exclude_large_taxonomies', 1);
