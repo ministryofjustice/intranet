@@ -913,7 +913,7 @@
         {
             "key": "field_5b6983fd90f45",
             "label": "Select page in JO",
-            "name": "feature_item_left_page_jo",
+            "name": "feature_item_left_pages__jo",
             "aria-label": "",
             "type": "post_object",
             "instructions": "",
