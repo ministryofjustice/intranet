@@ -2,6 +2,8 @@
 
 use MOJ\Intranet;
 
+defined('ABSPATH') || exit;
+
 require_once ABSPATH . 'wp-admin/includes/screen.php';
 
 /**
@@ -137,16 +139,12 @@ add_filter('acf/prepare_field', 'my_admin_only_prepare_field');
 /**
  * Show the profile Avatar field only to users who can edit posts.
  *
- * Without upload_files, ACF swaps in its basic uploader, which makes the whole user form
- * multipart/form-data, even when no file is chosen. The ingress refuses multipart requests
- * from non-editors (rule 9001120), so subscribers could not save their profile at all.
- * The basic uploader also saves files to the media library without checking upload_files.
+ * This filter turns off the Avatar upload field for users with the
+ * subscriber role. This is fine, because a subscriber's avatar is
+ * never shown on the frontend of the site.
  *
- * edit_posts is the same check that gives users the moj_config cookie (see cookies.php),
- * so anyone who sees the field can also send multipart requests.
- * Subscriber avatars aren't displayed anywhere: comments use avatar_size false, and only
- * post authors show one (see check_local_avatar). A hidden field isn't submitted,
- * so existing avatars are kept.
+ * This is important, otherwise subscriber's profile edit screen is
+ * a multipart POST request, and any update is blocked by modsec rules.
  *
  * @param array $field The ACF field.
  * @return array|false The field, or false to hide it.
@@ -280,3 +278,30 @@ function acf_add_allowed_iframe_tag( $tags, $context ) {
 }
 
 add_filter( 'wp_kses_allowed_html', 'acf_add_allowed_iframe_tag', 10, 2 );
+
+/**
+ * Exclude large taxonomies from ACF's taxonomy list on the field group editor.
+ *
+ * Post object, relationship and page link field settings render a "Filter by Taxonomy" select
+ * of every term in every taxonomy. Co-Authors Plus `author` (a `cap-` term per author, thousands)
+ * and `post_tag` (hundreds) make field groups with many of these fields render tens or hundreds of
+ * thousands of <option>s, which makes the browser hang. No field group filters by these taxonomies.
+ *
+ * @param string[] $taxonomies Taxonomy names.
+ * @return string[]
+ */
+function dw_acf_exclude_large_taxonomies($taxonomies)
+{
+    return array_values(array_diff($taxonomies, ['author', 'post_tag']));
+}
+
+function dw_acf_field_group_editor_exclude_large_taxonomies()
+{
+    add_filter('acf/get_taxonomies', 'dw_acf_exclude_large_taxonomies');
+}
+
+// Field group edit screen (fires before the metaboxes render).
+add_action('acf/field_group/admin_head', 'dw_acf_field_group_editor_exclude_large_taxonomies');
+// AJAX re-renders on the field group edit screen: field type change, location rule change.
+add_action('wp_ajax_acf/field_group/render_field_settings', 'dw_acf_field_group_editor_exclude_large_taxonomies', 1);
+add_action('wp_ajax_acf/field_group/render_location_rule', 'dw_acf_field_group_editor_exclude_large_taxonomies', 1);
