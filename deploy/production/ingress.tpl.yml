@@ -83,7 +83,7 @@ metadata:
         return 301 https://raw.githubusercontent.com/ministryofjustice/security-guidance/main/contact/vulnerability-disclosure-security.txt;
       }
 spec:
-  ingressClassName: modsec-v2
+  ingressClassName: modsec
   tls:
   - hosts:
     - prod-intranet.apps.live.cloud-platform.service.justice.gov.uk
