@@ -44,6 +44,9 @@ class WPDocumentRevisions
         add_filter('user_trailingslashit', [$this, 'filterTrailingSlash'], 10, 2);
         // Filter using gzip, always return false, let nginx handle gzipping where necessary.
         add_filter('document_serve_use_gzip', '__return_false', null, 2);
+        // Flush served documents in 1MB chunks. The default (0) buffers the whole file in PHP memory,
+        // and reading from S3 can briefly double that, so large documents could exceed memory_limit.
+        add_filter('document_buffer_size', fn() => 1024 * 1024);
         // Filter to retry missing files.
         add_filter('get_attached_file', [$this, 'retryFilesNotFound'], 15, 2);
         // Hide the Validate Structure sub-menu from non-admins.
