@@ -28,7 +28,7 @@ spec:
         container: fpm
         target:
           type: Utilization
-          # If request is 640Mi and php max is 384Mi let's scale at 512Mi
+          # If request is 600Mi and php max is 384Mi let's scale at 480Mi
           averageUtilization: 80
     # nginx
     - type: ContainerResource
