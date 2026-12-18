@@ -67,7 +67,7 @@ services:
 
   node:
     container_name: intranet-node
-    image: node:24-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53
+    image: node:24-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
     working_dir: /node
     command: ash -c "npm i && npm run watch"
     volumes:
@@ -160,7 +160,7 @@ services:
   # Run as root (like the old image) so existing root-owned minio_storage volumes stay writable.
   minio:
     container_name: intranet-minio
-    image: cgr.dev/chainguard/minio:latest-dev@sha256:8f59bd1942294673d828b7c0121dba660ebfffac80156e2d34db080c697c2bef
+    image: cgr.dev/chainguard/minio:latest-dev@sha256:57d8e2d52c1e4950d4f4d7311e81377749348150fe676ab7f48944570d2d6e73
     user: root
     ports:
       - "9000:9000" # The AWS S3 compatible API.
@@ -182,7 +182,7 @@ services:
 
   minio-init:
     container_name: intranet-minio-init
-    image: cgr.dev/chainguard/minio:latest-dev@sha256:8f59bd1942294673d828b7c0121dba660ebfffac80156e2d34db080c697c2bef
+    image: cgr.dev/chainguard/minio:latest-dev@sha256:57d8e2d52c1e4950d4f4d7311e81377749348150fe676ab7f48944570d2d6e73
     depends_on:
       minio:
         condition: service_healthy
@@ -196,7 +196,7 @@ services:
 
   cdn:
     container_name: intranet-cdn
-    image: node:24-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53
+    image: node:24-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
     working_dir: /node
     command: ash -c "npm i && npm run watch"
     volumes:
