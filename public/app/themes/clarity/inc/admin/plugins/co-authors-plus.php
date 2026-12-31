@@ -10,6 +10,9 @@ use MOJ\Intranet\TransientAdminNotices;
 
 if (function_exists('get_coauthors')) {
 
+    // Don't register the plugin's blocks - we don't use the block editor
+    add_filter('coauthors_plus_support_blocks', '__return_false');
+
     /**
      * Adds plugin to API
      */

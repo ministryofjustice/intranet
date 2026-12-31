@@ -40,6 +40,9 @@ class SimpleHistory
         // Remove the sidebar boxes we don't want
         add_filter('simple_history/SidebarDropin/default_sidebar_boxes', [$this, 'removeUnnecessarySideboxes'], 10, 1);
 
+        // Dequeue unnecessary chart and insight scripts.
+        add_action('simple_history/enqueue_admin_scripts', [$this, 'dequeueUnnecessaryScripts']);
+
         // Hide Simple History menu for non-administrators.
         add_action('admin_menu', [$this, 'removeMenuForNonAdmins'], 999);
 
@@ -66,6 +69,15 @@ class SimpleHistory
 
         // Hide promotional elements
         add_action('admin_head', [$this, 'inlineStyles']);
+
+        // Hide review and promo boxes.
+        add_filter('simple_history/show_promo_boxes', '__return_false');
+
+        // Prevent Tools > Erase Personal Data from modifying audit logs
+        add_filter('simple_history/privacy/erase_enabled', '__return_false');
+
+        // In addition to disabling the RSS dropin, also set show to false here.
+        add_filter('simple_history/rss_feed_show', '__return_false');
 
         // Register the theme's own loggers, one file each in this directory.
         add_action('simple_history/add_custom_logger', [$this, 'registerLoggers']);
@@ -218,12 +230,22 @@ class SimpleHistory
     public function removeUnnecessaryDropins($dropins)
     {
         $remove = [
-            // Export is unnecessary as we are not using it.
+            // Export and import are unnecessary as we are not using them.
             'Simple_History\Dropins\Export_Dropin',
+            'Simple_History\Dropins\Import_Dropin',
             // Filter out the stats dropin so that the vendor bundled js is not loaded.
             'Simple_History\Dropins\Sidebar_Stats_Dropin',
             // Promotional dropin.
             'Simple_History\Dropins\Sidebar_Add_Ons_Dropin',
+            // RSS feed dropin.
+            'Simple_History\Dropins\RSS_Dropin',
+            // Detective mode could save PII or secrets like passwords.
+            'Simple_History\Dropins\Detective_Mode_Dropin',
+            // Disable experimental features.
+            'Simple_History\Dropins\Experimental_Features_Dropin',
+            // Disable donate and promo.
+            'Simple_History\Dropins\Donate_Dropin',
+            'Simple_History\Dropins\Sidebar_Email_Promo_Dropin',
         ];
 
         return array_filter($dropins, function ($value) use ($remove) {
@@ -246,6 +268,21 @@ class SimpleHistory
     }
 
     /**
+     * Dequeue unnecessary scripts.
+     *
+     * Dequeue third party scripts that are only necessary for insights and charts that we don't use.
+     * This reduces supply chain surface area.
+     *
+     * @return void
+     */
+    public function dequeueUnnecessaryScripts()
+    {
+        wp_dequeue_script('simple-history-insights-sidebar');
+        wp_dequeue_script('simple-history-stats');
+        wp_dequeue_script('simple_history_chart.js');
+    }
+
+    /**
      * Use inline styles to hide the premium features postbox.
      * 
      * @return void
@@ -255,7 +292,7 @@ class SimpleHistory
         // Check if we are on our own (simple history) pages
         if ((new Simple_History\Helpers)->is_on_our_own_pages()) {
             // Add inline styles to the admin head
-            echo '<style>.sh-PremiumFeaturesPostbox { display: none; }</style>';
+            echo '<style>.sh-PremiumFeaturesPostbox,.sh-PageHeader-headerBtn--getPremium { display: none; }</style>';
         }
     }
 

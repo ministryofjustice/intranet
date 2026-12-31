@@ -138,18 +138,16 @@ class ProtectKeyPages
             return $allcaps;
         }
 
-        // If we are dealing with a key page, and WP is checking if the user can edit it.
-        if ('edit_post' === $args[0]) {
-            $allcaps['edit_others_pages'] = false;
-        }
-
-        // If we are dealing with a key page, and WP is checking if the user can delete it.
-        if ('delete_post' === $args[0]) {
-            $allcaps['delete_others_pages'] = false;
-            // Removing the manage_options capability is also required to completely drop the ability delete.
+        // We are dealing with a key page or post and WP is checking if the user can edit or delete it.
+        // Compatible with Co-Authors Plus - it asks edit_pages instead of edit_others_pages when
+        // the user is a co-author.
+        if(in_array($args[0], ['edit_post', 'edit_page', 'delete_post', 'delete_page'], true)) {
+            // Remove all required capabilities, so that the action is not allowed.
             // This can be verified by switching to a non-admin user, visiting the All Pages admin screen,
             // and hovering over a key page - the Bin link should not be visible.
-            $allcaps['manage_options'] = false;
+            foreach($cap as $required_cap) {
+                $allcaps[$required_cap] = false;
+            }
         }
 
         return $allcaps;
