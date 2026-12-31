@@ -20,3 +20,11 @@ add_filter('pre_schedule_event', function ($pre, $event) {
 
     return $pre;
 }, 10, 2);
+
+
+/**
+ * Disable the `/random` endpoint introduced in WordPress 7.2.0
+ *
+ * @see https://make.wordpress.org/core/2026/11/05/your-content-is-going-to-get-more-random/
+ */
+add_filter( 'wp_enable_random_content_redirect', '__return_false' );

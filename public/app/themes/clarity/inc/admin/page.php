@@ -163,7 +163,7 @@ class CacheHandler
 
         endforeach;
 
-        curl_close($ch);
+        unset($ch);
 
         $end_time = microtime(true);
         $function_duration = $end_time - $start_time;
