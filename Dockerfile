@@ -23,7 +23,7 @@ FROM nginxinc/nginx-unprivileged:1.31.7-alpine@sha256:b5047b9b76845eac124358373c
 
 # Official WordPress image (Alpine, php-fpm): https://hub.docker.com/_/wordpress
 # PHPRedis + igbinary, WP-CLI, mariadb-client, fcgi and the timezone are layered on below.
-FROM wordpress:7.1.5-php8.4-fpm-alpine@sha256:753cab98702f207ee7712e7617ad124c992b011ede76f880d57b32b28340248f AS base-fpm
+FROM wordpress:7.2.0-php8.5-fpm-alpine@sha256:56cc249f07e5b368343609d236eb6d186d6a9574718001be318347a3748f8307 AS base-fpm
 
 # Install additional Alpine packages
 RUN apk update && \

@@ -2,10 +2,10 @@
 set -e
 
 # This file is a modified entrypoint based upon the original docker-php-entrypoint:
-# https://github.com/docker-library/php/blob/master/8.3/alpine3.20/fpm/docker-php-entrypoint
+# https://github.com/docker-library/php/blob/master/8.5/alpine3.25/fpm/docker-php-entrypoint
 
 # Start modification
-# Check for an `docker-entrypoint.d` folder and execute the containg scripts.
+# Check for an `docker-entrypoint.d` folder and execute the containing scripts.
 if [ -d /usr/local/bin/docker-entrypoint.d ]; then
 	for f in /usr/local/bin/docker-entrypoint.d/*.sh; do
 		ash "$f"
@@ -14,7 +14,7 @@ fi
 # End modification
 
 # Start modification
-# Populate WordPress core files if they are missing (e.g. fresh volume).
+# Populate WordPress core files if they are missing (e.g. fresh local volume).
 if [ ! -f /var/www/html/public/wp/index.php ]; then
 	echo >&2 "WordPress core not found at public/wp; copying from /usr/src/wordpress..."
 	mkdir -p /var/www/html/public/wp
